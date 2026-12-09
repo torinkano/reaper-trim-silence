@@ -18,6 +18,19 @@
         <source main="main">https://github.com/torinkano/reaper-trim-silence/raw/00f851baea6873e5415bd97f548ec9f46ed297fd/TrimLeadingTrailingSilence.lua</source>
       </version>
     </reapack>
+    <reapack name="TrimLeadingTrailingSilence_zh.lua" type="script" desc="首尾静音裁剪（配音安全，中文版）">
+      <metadata>
+        <link rel="website">https://github.com/torinkano/reaper-trim-silence</link>
+      </metadata>
+      <version name="1.0.0" author="Jzpi" time="2026-12-09T07:49:12Z">
+        <changelog><![CDATA[中文界面版本：
+- 界面、统计框、原生输入框和 Undo 标签均为中文
+- 处理逻辑与英文版完全一致
+- 共用同一份 ExtState 设置
+- 支持实时预览、右键精确输入、头尾边界导航和跳转居中]]></changelog>
+        <source main="main">https://github.com/torinkano/reaper-trim-silence/raw/3964be0186f4183475a24eb317b68cb8cb856370/TrimLeadingTrailingSilence_zh.lua</source>
+      </version>
+    </reapack>
   </category>
 </index>
 
