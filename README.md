@@ -13,6 +13,7 @@
 - 保持保留音频的**时间轴绝对位置**不变：不改吸附、不重排、不做波纹移动。
 - 仅在**真正移动过的边**写短淡变；默认把被裁边的旧淡变重置为 2 ms / 5 ms 线性淡变。
 - 支持**实时预览**：设置窗口打开后立即对选中项应用当前参数；拖动滑条/右键输入时实时更新。
+- 提供**英文 / 中文**两个界面版本，处理逻辑完全相同。
 - **右键滑条**可直接键入精确数值。
 - **头/尾边界导航**：多选 10 个以上媒体项时，按时间轴顺序依次跳转每个项的 HEAD/TAIL；跳转后编辑光标自动居中到编排窗口。
 - **Run** 提交预览（一个撤销块）；**Cancel / 关闭窗口**恢复到打开窗口前的媒体项、编辑光标和视图状态。
@@ -40,7 +41,12 @@ Extensions → ReaPack → Import repositories...
 https://github.com/torinkano/reaper-trim-silence/raw/main/index.xml
 ```
 
-然后打开 `Browse packages`，找到 `Trim Leading/Trailing Silence (voice-safe)` 安装；以后用 `Synchronize packages` 更新。
+导入后会看到两个包：
+
+- `Trim Leading/Trailing Silence (voice-safe)` — 英文界面
+- `Trim Leading/Trailing Silence (voice-safe, 中文版)` — 中文界面
+
+选择需要的版本安装；以后用 `Synchronize packages` 更新。
 
 ### 手动安装
 
@@ -59,6 +65,13 @@ Actions → Show action list → New action... → Load ReaScript...
 选择该文件。也可以直接拖入 Actions 窗口，或通过 ReaPack 自行建立仓库索引。
 
 > 如果使用 ReaPack 覆盖安装，请保留独立文件名，避免上游脚本更新时被覆盖。
+
+## 中文版
+
+- 文件：`TrimLeadingTrailingSilence_zh.lua`
+- ReaPack 包：`TrimLeadingTrailingSilence_zh.lua`
+- 界面、统计框、原生输入框、Undo 标签都是中文；音频处理逻辑与英文版完全相同。
+- 与英文版共用同一份 ExtState 设置，切换版本不会丢参数。
 
 ## 使用
 
@@ -161,6 +174,7 @@ Boundary 3/20 - item 2/10 HEAD @ 12.345 s
 
 - 模拟 REAPER API 的单元测试：**47/47 通过**。
 - 真实 REAPER 7.78 x64 上：合成素材 **13/13 通过**；当前选中音频的复制项也验证了处理、淡变和原项不变。
+- 中文版只改了界面文本；已通过 Lua 语法检查，并与英文版做过去除字符串后的归一化代码对比，业务逻辑一致；中文渲染在 ReaImGui 0.10 中验证正常。
 - 测试方法与结果见 [docs/TESTING.md](docs/TESTING.md)。
 
 ```bash
@@ -180,7 +194,8 @@ python tests/reaper/make_test_media.py
 
 ```text
 .
-├─ TrimLeadingTrailingSilence.lua   # 最终脚本
+├─ TrimLeadingTrailingSilence.lua      # 英文界面版本
+├─ TrimLeadingTrailingSilence_zh.lua   # 中文界面版本
 ├─ README.md
 ├─ index.xml                        # ReaPack repository index
 ├─ LICENSE                          # GPL v3
