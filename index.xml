@@ -17,6 +17,13 @@
 - single undo block; batch-friendly]]></changelog>
         <source main="main">https://github.com/torinkano/reaper-trim-silence/raw/00f851baea6873e5415bd97f548ec9f46ed297fd/TrimLeadingTrailingSilence.lua</source>
       </version>
+      <version name="1.0.1" author="Jzpi" time="2026-12-09T07:55:33Z">
+        <changelog><![CDATA[1.0.1:
+- disable the window collapse button (ImGui_WindowFlags_NoCollapse)
+- fixes ReaImGui "ImGui_End: Calling End() too many times!" after clicking the collapse triangle
+- use a dedicated context ID instead of the window title]]></changelog>
+        <source main="main">https://github.com/torinkano/reaper-trim-silence/raw/3a3c32577591adfa68bba3543be586d0a1f3b3be/TrimLeadingTrailingSilence.lua</source>
+      </version>
     </reapack>
     <reapack name="TrimLeadingTrailingSilence_zh.lua" type="script" desc="首尾静音裁剪（配音安全，中文版）">
       <metadata>
@@ -29,6 +36,13 @@
 - 共用同一份 ExtState 设置
 - 支持实时预览、右键精确输入、头尾边界导航和跳转居中]]></changelog>
         <source main="main">https://github.com/torinkano/reaper-trim-silence/raw/3964be0186f4183475a24eb317b68cb8cb856370/TrimLeadingTrailingSilence_zh.lua</source>
+      </version>
+      <version name="1.0.1" author="Jzpi" time="2026-12-09T07:55:33Z">
+        <changelog><![CDATA[1.0.1：
+- 禁用窗口折叠按钮（ImGui_WindowFlags_NoCollapse）
+- 修复点击折叠三角后 ReaImGui 报 "ImGui_End: Calling End() too many times!"
+- 使用独立上下文 ID，避免与窗口标题冲突]]></changelog>
+        <source main="main">https://github.com/torinkano/reaper-trim-silence/raw/3a3c32577591adfa68bba3543be586d0a1f3b3be/TrimLeadingTrailingSilence_zh.lua</source>
       </version>
     </reapack>
   </category>
