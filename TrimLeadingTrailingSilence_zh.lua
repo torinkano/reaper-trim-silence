@@ -1,7 +1,8 @@
 -- @description 首尾静音裁剪（配音安全，中文版）
 -- @author Jzpi
--- @version 1.0.0
+-- @version 1.0.1
 -- @changelog 中文界面版本。功能与英文版一致：源音频首尾静音裁剪、短淡变、实时预览、淡变快速预览、头尾边界导航、跳转居中。
+-- @changelog 1.0.1: 禁用窗口折叠按钮，避免 ReaImGui 折叠窗口时 End() 报错；使用独立上下文 ID。
 -- @link https://github.com/Jzpi/reaper-trim-silence
 
 --[[
@@ -1539,7 +1540,7 @@ end
 
 
 local function ShowImGuiSettings(items)
-  local ctx = reaper.ImGui_CreateContext("配音首尾去静音")
+  local ctx = reaper.ImGui_CreateContext("TrimLeadingTrailingSilence_Settings_ZH_v1")
 
   if not ctx then
     ShowNativeSettings()
@@ -1844,11 +1845,15 @@ local function ShowImGuiSettings(items)
 
   last_preview = reaper.time_precise()
 
+  local window_flags = ImGuiConstant(
+    "ImGui_WindowFlags_NoCollapse", 0
+  )
+
   local function Loop()
     reaper.ImGui_SetNextWindowSize(ctx, 560, 0, first_use)
 
     local visible, p_open = reaper.ImGui_Begin(
-      ctx, "配音首尾去静音", window_open
+      ctx, "配音首尾去静音", window_open, window_flags
     )
 
     local run = false

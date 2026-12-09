@@ -95,6 +95,15 @@ differences. Chinese glyph rendering was checked with ReaImGui 0.10's system
 font fallback. The English mock and real-REAPER test results above still apply
 to the processing code.
 
+## 1.0.1 collapse fix
+
+Clicking the ReaImGui window collapse triangle on v0.10 caused
+`ImGui_End: Calling End() too many times!`: when the window is collapsed,
+`ImGui_Begin` returns false without leaving a matching window frame for
+`ImGui_End`. 1.0.1 adds `ImGui_WindowFlags_NoCollapse` (the collapse button is
+removed) and uses a dedicated context ID distinct from the window title.
+The English and Chinese versions both include the fix.
+
 ## Not automated
 
 Actual mouse interaction inside the ReaImGui window (dragging, right-click

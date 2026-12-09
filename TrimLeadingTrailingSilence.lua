@@ -1,7 +1,8 @@
 -- @description Trim leading and trailing silence (voice-safe)
 -- @author Jzpi
--- @version 1.0.0
+-- @version 1.0.1
 -- @changelog Initial ReaPack release: source-level leading/trailing trim, short fade reset, live preview, fade-only fast path, boundary navigation, center view.
+-- @changelog 1.0.1: disable the window collapse button to avoid ReaImGui End() errors; use a dedicated context ID.
 -- @link https://github.com/Jzpi/reaper-trim-silence
 
 --[[
@@ -1540,7 +1541,7 @@ end
 
 
 local function ShowImGuiSettings(items)
-  local ctx = reaper.ImGui_CreateContext("Trim leading/trailing silence")
+  local ctx = reaper.ImGui_CreateContext("TrimLeadingTrailingSilence_Settings_EN_v1")
 
   if not ctx then
     ShowNativeSettings()
@@ -1845,11 +1846,15 @@ local function ShowImGuiSettings(items)
 
   last_preview = reaper.time_precise()
 
+  local window_flags = ImGuiConstant(
+    "ImGui_WindowFlags_NoCollapse", 0
+  )
+
   local function Loop()
     reaper.ImGui_SetNextWindowSize(ctx, 560, 0, first_use)
 
     local visible, p_open = reaper.ImGui_Begin(
-      ctx, "Trim leading/trailing silence", window_open
+      ctx, "Trim leading/trailing silence", window_open, window_flags
     )
 
     local run = false
