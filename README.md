@@ -43,8 +43,8 @@ https://github.com/torinkano/reaper-trim-silence/raw/main/index.xml
 
 导入后会看到两个包：
 
-- `Trim Leading/Trailing Silence (voice-safe)` — 英文界面
-- `Trim Leading/Trailing Silence (voice-safe, 中文版)` — 中文界面
+- `Trim leading and trailing silence (voice-safe)` — 英文界面
+- `首尾静音裁剪（配音安全，中文版）` — 中文界面
 
 选择需要的版本安装；以后用 `Synchronize packages` 更新。
 
