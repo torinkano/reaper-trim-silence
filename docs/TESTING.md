@@ -86,6 +86,15 @@ center     = 299.9994 s  (pixel quantization)
 
 The view was restored after the check.
 
+## Chinese UI version
+
+`TrimLeadingTrailingSilence_zh.lua` translates the user-facing strings only.
+It passed Lua syntax checking, and a normalized-code comparison (comments and
+string literals removed) against the English version showed no logic
+differences. Chinese glyph rendering was checked with ReaImGui 0.10's system
+font fallback. The English mock and real-REAPER test results above still apply
+to the processing code.
+
 ## Not automated
 
 Actual mouse interaction inside the ReaImGui window (dragging, right-click
